@@ -1,0 +1,161 @@
+/* --- IMPORTS & ROOT VARIABLES --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary-color: #2E7D32; /* A deeper, more modern green */
+    --primary-color-dark: #1B5E20;
+    --secondary-color: #FFC107; /* A contrasting amber for accents */
+    --danger-color: #D32F2F; /* For delete buttons and errors */
+    --light-color: #FFFFFF;
+    --dark-color: #333333;
+    --background-color: #F5F7FA; /* A very light grey for the background */
+    --border-color: #E0E0E0;
+    --shadow-color: rgba(0, 0, 0, 0.08);
+
+    /* Fluid Typography */
+    --font-size-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+    --font-size-h1: clamp(1.8rem, 1.5rem + 1.5vw, 2.5rem);
+    --font-size-h2: clamp(1.4rem, 1.25rem + 0.75vw, 1.75rem);
+}
+
+/* --- GLOBAL RESETS & STYLES --- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    font-size: var(--font-size-base);
+    background-color: var(--background-color);
+    color: var(--dark-color);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+}
+
+/* --- HEADER STYLES --- */
+.page-header {
+    background: var(--primary-color);
+    color: var(--light-color);
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 4px var(--shadow-color);
+}
+.page-header > *:first-child { min-width: 80px; }
+.page-header > *:last-child { min-width: 80px; text-align: right; }
+
+.page-title {
+    font-size: var(--font-size-h2);
+    font-weight: 600;
+    text-align: center;
+    flex-grow: 1;
+}
+
+.page-subtitle {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: #666;
+}
+
+/* --- BUTTON STYLES --- */
+.button {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s ease-in-out;
+}
+.button-primary { background-color: var(--primary-color); color: var(--light-color); }
+.button-primary:hover { background-color: var(--primary-color-dark); transform: translateY(-2px); box-shadow: 0 4px 8px var(--shadow-color); }
+.button-secondary { background-color: var(--secondary-color); color: var(--dark-color); }
+.button-secondary:hover { background-color: #FFB300; transform: translateY(-2px); box-shadow: 0 4px 8px var(--shadow-color); }
+.button-danger { background-color: var(--danger-color); color: var(--light-color); }
+.button-danger:hover { background-color: #C62828; }
+.back-button { background-color: rgba(255, 255, 255, 0.2); color: var(--light-color); text-decoration: none; padding: 0.5rem 1rem; border-radius: 6px; transition: background-color 0.2s; text-align: left; }
+.back-button:hover { background-color: rgba(255, 255, 255, 0.3); }
+
+/* --- CARD & FORM STYLES --- */
+.card { background: var(--light-color); border-radius: 12px; padding: 2rem; box-shadow: 0 4px 12px var(--shadow-color); margin-bottom: 2rem; }
+.form-group { margin-bottom: 1.25rem; }
+.form-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; }
+.form-group input, .form-group select { width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 8px; font-family: 'Poppins', sans-serif; font-size: 1rem; }
+.form-row { display: flex; gap: 1.5rem; }
+.form-row .form-group { flex: 1; }
+.error-message { color: var(--danger-color); text-align: center; margin-top: 1rem; font-weight: 500; }
+
+/* --- PAGE-SPECIFIC LAYOUTS --- */
+/* Auth Page */
+.auth-page { justify-content: center; align-items: center; }
+.auth-container { max-width: 450px; width: 100%; }
+.auth-toggle { text-align: center; margin-top: 1rem; }
+.auth-toggle a { color: var(--primary-color); font-weight: 600; cursor: pointer; }
+.form-title { text-align: center; margin-bottom: 1.5rem; font-size: var(--font-size-h2); }
+
+/* Dashboard Page */
+.dashboard-page .container { text-align: center; }
+.dashboard-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+.option-card { background: var(--light-color); padding: 2rem; border-radius: 12px; box-shadow: 0 4px 12px var(--shadow-color); text-decoration: none; color: var(--dark-color); transition: all 0.2s ease-in-out; }
+.option-card:hover { transform: translateY(-5px); box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12); }
+.option-card h2 { font-size: 1.25rem; color: var(--primary-color); }
+
+/* Manage Items Page */
+.manage-items-page .container { max-width: 800px; }
+.grocery-item { display: flex; justify-content: space-between; align-items: center; padding: 1rem; border-bottom: 1px solid var(--border-color); }
+.grocery-item:last-child { border-bottom: none; }
+.item-details { display: flex; flex-direction: column; }
+.item-name { font-weight: 600; }
+.item-category { color: #777; font-size: 0.85rem; }
+.item-actions { display: flex; gap: 0.5rem; }
+.item-actions .button { padding: 0.4rem 0.8rem; font-size: 0.8rem; }
+
+/* Create List Page */
+.create-list-page .container { max-width: 800px; }
+#item-search { margin-bottom: 1rem; }
+.category-header { font-size: 1.3em; font-weight: 600; color: var(--primary-color); margin-top: 20px; margin-bottom: 10px; padding-bottom: 5px; border-bottom: 2px solid var(--border-color); }
+.item-entry { display: flex; align-items: center; gap: 15px; padding: 15px 10px; border-bottom: 1px solid var(--border-color); }
+.item-entry:last-child { border-bottom: none; }
+.item-entry .item-name { flex-grow: 1; }
+.item-entry input[type="number"] { width: 70px; }
+
+/* Modal Styles */
+.modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0, 0, 0, 0.5); justify-content: center; align-items: center; }
+.modal-content { background-color: #fefefe; padding: 2rem; border-radius: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2); width: 90%; max-width: 500px; position: relative; animation: fadeIn 0.3s; }
+.close-button { color: #aaa; position: absolute; top: 10px; right: 20px; font-size: 28px; font-weight: bold; cursor: pointer; }
+.close-button:hover, .close-button:focus { color: black; }
+@keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+/* Past Lists & View List Pages */
+.list-item { background: var(--light-color); padding: 1rem 1.5rem; border-radius: 8px; box-shadow: 0 2px 4px var(--shadow-color); margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; }
+.list-item a { text-decoration: none; color: var(--primary-color); font-weight: 600; }
+.list-actions { display: flex; gap: 0.5rem; }
+.list-actions .button { padding: 0.4rem 0.8rem; font-size: 0.8rem; }
+.view-list-page .card h2 { text-align: center; margin-bottom: 1.5rem; }
+.view-list-page .grocery-list-view { list-style: none; padding: 0; }
+.view-list-page .grocery-list-view li { padding: 0.75rem 0; border-bottom: 1px solid var(--border-color); font-size: 1.1rem; }
+.view-list-page .download-section { text-align: center; margin-top: 2rem; }
+
+/* --- RESPONSIVE ADJUSTMENTS --- */
+@media (max-width: 768px) {
+    .container { padding: 1rem; }
+    .page-header { flex-direction: column; gap: 0.5rem; }
+    .form-row { flex-direction: column; gap: 0; }
+}
+

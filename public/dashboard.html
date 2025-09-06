@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Grocery App</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="dashboard-page">
+    <header class="page-header">
+        <div></div> <!-- Left placeholder -->
+        <h1 class="page-title">Dashboard</h1>
+        <button id="logout-btn" class="button button-secondary">Logout</button>
+    </header>
+    <main class="container">
+        <div class="dashboard-options">
+            <a href="/create-list.html" class="option-card">
+                <h2>Create New List</h2>
+                <p>Start a fresh grocery list for the month.</p>
+            </a>
+            <a href="/past-lists.html" class="option-card">
+                <h2>View Past Lists</h2>
+                <p>Review and download your previously saved lists.</p>
+            </a>
+            <a href="/manage-items.html" class="option-card">
+                <h2>Modify/Add Items</h2>
+                <p>Manage the master list of available grocery items.</p>
+            </a>
+        </div>
+    </main>
+    <script>
+        document.getElementById('logout-btn').addEventListener('click', async () => {
+            await fetch('/api/logout', { method: 'POST' });
+            window.location.href = '/';
+        });
+        document.addEventListener('DOMContentLoaded', async () => {
+            const res = await fetch('/api/session');
+            if(res.status === 401 || !(await res.json()).authenticated) {
+                window.location.href = '/';
+            }
+        });
+    </script>
+</body>
+</html>
+

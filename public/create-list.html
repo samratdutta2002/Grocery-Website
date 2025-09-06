@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create List - Grocery App</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body class="create-list-page">
+    <header class="page-header">
+        <a href="/dashboard.html" class="back-button">&larr; Back</a>
+        <h1 class="page-title">Create New Grocery List</h1>
+        <div></div> <!-- Right placeholder -->
+    </header>
+    <main class="container">
+        <div class="card">
+            <div class="form-group">
+                <input type="text" id="item-search" placeholder="🔍 Search for an item...">
+            </div>
+            <div id="items-container">
+                <!-- Items will be populated by JavaScript -->
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <button id="save-list-btn" class="button button-primary">Save List</button>
+            </div>
+        </div>
+    </main>
+    <script src="/js/create-list.js"></script>
+</body>
+</html>
+

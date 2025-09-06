@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View List - Grocery App</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body class="view-list-page">
+    <header class="page-header">
+        <a href="/past-lists.html" class="back-button">&larr; Back to Lists</a>
+        <h1 class="page-title">Grocery List</h1>
+        <div></div> <!-- Right placeholder -->
+    </header>
+    <main class="container">
+        <div class="card">
+            <h2 id="list-name">Loading...</h2>
+            <ul id="grocery-list-view" class="grocery-list-view">
+                <!-- Items will be populated by JS -->
+            </ul>
+            <div class="download-section">
+                <button id="download-pdf-btn" class="button button-primary">Download as PDF</button>
+            </div>
+        </div>
+    </main>
+    <script src="/js/view-list.js"></script>
+</body>
+</html>
+

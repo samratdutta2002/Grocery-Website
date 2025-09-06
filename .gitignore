@@ -1,0 +1,11 @@
+Node.js dependencies folder
+node_modules/
+
+Database files - DO NOT upload the database folder
+database/
+
+Session files
+sessions/
+
+Environment variables file (good practice for the future)
+.env

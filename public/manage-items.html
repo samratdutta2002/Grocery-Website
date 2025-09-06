@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Items - Grocery App</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="manage-items-page">
+    <header class="page-header">
+        <a href="/dashboard.html" class="back-button">&larr; Back</a>
+        <h1 class="page-title">Manage Grocery Items</h1>
+        <div></div> <!-- Right placeholder -->
+    </header>
+
+    <main class="container">
+        <!-- Add Item Form -->
+        <div class="card">
+            <h2>Add New Item</h2>
+            <form id="add-item-form">
+                <div class="form-group">
+                    <label for="add-name">Item Name</label>
+                    <input type="text" id="add-name" name="name" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="add-category">Category</label>
+                        <select id="add-category" name="category" required>
+                            <option value="">-- Select or Add New --</option>
+                            <!-- Options populated by JS -->
+                        </select>
+                    </div>
+                    <div class="form-group" id="add-new-category-container" style="display:none;">
+                        <label for="add-new-category">New Category Name</label>
+                        <input type="text" id="add-new-category" name="new_category">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="add-units">Units (comma-separated, e.g., kg, gm, litre)</label>
+                    <input type="text" id="add-units" name="units" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="add-default-quantity">Default Quantity</label>
+                        <input type="number" id="add-default-quantity" name="default_quantity" value="1" step="any" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="add-default-unit">Default Unit</label>
+                        <select id="add-default-unit" name="default_unit" required>
+                            <!-- Options populated based on Units input -->
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="button button-primary">Add Item</button>
+            </form>
+        </div>
+
+        <!-- Existing Items List -->
+        <div class="card">
+            <h2>Existing Items</h2>
+            <div id="loading-message">Loading items...</div>
+            <div id="item-list">
+                <!-- Items will be populated by JS -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Edit Item Modal -->
+    <div id="edit-item-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Edit Item</h2>
+            <form id="edit-item-form">
+                <input type="hidden" id="edit-item-id" name="id">
+                <div class="form-group">
+                    <label for="edit-name">Item Name</label>
+                    <input type="text" id="edit-name" name="name" required>
+                </div>
+                <div class="form-row">
+                     <div class="form-group">
+                        <label for="edit-category">Category</label>
+                        <select id="edit-category" name="category" required></select>
+                    </div>
+                    <div class="form-group" id="edit-new-category-container" style="display:none;">
+                        <label for="edit-new-category">New Category Name</label>
+                        <input type="text" id="edit-new-category" name="new_category">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="edit-units">Units (comma-separated)</label>
+                    <input type="text" id="edit-units" name="units" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="edit-default-quantity">Default Quantity</label>
+                        <input type="number" id="edit-default-quantity" name="default_quantity" step="any" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-default-unit">Default Unit</label>
+                        <select id="edit-default-unit" name="default_unit" required></select>
+                    </div>
+                </div>
+                <button type="submit" class="button button-primary">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/manage-items.js"></script>
+</body>
+</html>
+
